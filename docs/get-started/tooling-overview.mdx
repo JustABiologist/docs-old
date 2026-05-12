@@ -1,0 +1,53 @@
+---
+title: "Tooling Overview"
+description: "Understand the main tscircuit tools and when to use each one"
+---
+
+tscircuit is a small ecosystem of tools that all revolve around the same
+interchange format: Circuit JSON. You can start in the browser, move to a local
+project when you need source control, and use viewers or converters around that
+same Circuit JSON output.
+
+## Author circuits
+
+| Tool | Use it for | Link |
+| --- | --- | --- |
+| tscircuit editor | Create, preview, and share circuits in the browser. | [tscircuit.com](https://tscircuit.com) |
+| Registry | Find published packages and reusable circuit modules. | [tscircuit registry](https://tscircuit.com/trending) |
+| CLI | Initialize local projects, run the preview server, and work from your editor. | [tscircuit/cli](https://github.com/tscircuit/cli) |
+| Core | The React and TypeScript primitives that compile circuit components into Circuit JSON. | [tscircuit/core](https://github.com/tscircuit/core) |
+
+Use the browser editor when you want the fastest path from idea to preview. Use
+the CLI when you want a repeatable local project with dependencies, examples,
+and source control.
+
+## Preview and inspect output
+
+| Tool | Use it for | Link |
+| --- | --- | --- |
+| PCB Viewer | Render and inspect Circuit JSON as a PCB view. | [tscircuit/pcb-viewer](https://github.com/tscircuit/pcb-viewer) |
+| Runframe | Run tscircuit code in a web worker and display schematic, PCB, and 3D previews. | [tscircuit/runframe](https://github.com/tscircuit/runframe) |
+| Autorouter | Route PCB traces automatically from Circuit JSON and board constraints. | [tscircuit/tscircuit-autorouter](https://github.com/tscircuit/tscircuit-autorouter) |
+
+These tools are useful when you already have circuit output and need to inspect
+the board, embed a preview, or turn unrouted traces into routed PCB geometry.
+
+## Convert between formats
+
+| Tool | Use it for | Link |
+| --- | --- | --- |
+| KiCad component converter | Convert KiCad module data into Circuit JSON components. | [tscircuit/kicad-component-converter](https://github.com/tscircuit/kicad-component-converter) |
+| Gerber converter | Convert Circuit JSON PCB output into Gerber manufacturing files. | [tscircuit/circuit-json-to-gerber](https://github.com/tscircuit/circuit-json-to-gerber) |
+| Readable netlist converter | Convert Circuit JSON into a human-readable netlist for review or AI workflows. | [tscircuit/circuit-json-to-readable-netlist](https://github.com/tscircuit/circuit-json-to-readable-netlist) |
+
+Converters let you keep Circuit JSON as the center of the workflow while still
+integrating with existing EDA files, manufacturing outputs, or review tools.
+
+## Choosing a workflow
+
+For quick experiments, open the browser editor, create a circuit, and share the
+published link. For production work, create a CLI project, build reusable
+components with `@tscircuit/core`, preview locally, and publish reusable parts to
+the registry. When you need to embed previews, inspect generated boards, route
+traces, or export manufacturing data, use the viewer, runframe, autorouter, and
+converter packages around the generated Circuit JSON.
